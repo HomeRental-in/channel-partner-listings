@@ -16,7 +16,12 @@ Region **ap-south-1**, default VPC. Everything below is created by the deploy sc
 - **EC2**: t3.small, Ubuntu 24.04, 20 GB gp3, Elastic IP, IAM role (SSM, Secrets Manager read, S3 bucket RW, Route53 change on the zone
   for certbot DNS-01). Security group: 80/443 from anywhere, no SSH (managed via Systems Manager Session Manager).
 - **RDS**: Postgres 17, `db.t4g.micro` (free tier for 12 months on a new account), 20 GB, not public, security group allows the instance only.
-  `DATABASE_URL=postgresql://estateinfo:<pw>@<endpoint>:5432/estateinfo?schema=public&sslmode=require`
+  `DATABASE_URL=postgresql://estateinfo_app:<pw>@<endpoint>:5432/estateinfo?schema=public&sslmode=require`
+  The app logs in as **`estateinfo_app`** (since 2026-12-11), a dedicated role with a fixed password that owns the tables
+  in `public`. Do not point the app at the master user `estateinfo`: RDS rotates that password every 7 days (managed
+  secret `rds!db-…`), which took every database page down from ~6 Oct to 10 Dec 2026. The master role is a member of
+  `estateinfo_app`, so it can still administer the tables. To rotate the app password: `ALTER ROLE estateinfo_app
+  PASSWORD …` as master, update `estateinfo/database-url`, copy it into `/opt/estateinfo/.env.production`, restart.
 - **S3**: bucket `estateinfo-uploads` (ap-south-1), object public-read via bucket policy. `STORAGE_DRIVER=s3` + `S3_*` vars.
 - **Secrets Manager** (the server reads these at start, nothing is pasted into chat or committed):
   `estateinfo/database-url`, `estateinfo/app-secret`; the OpenAI key is the shared `propfocus-openai-key`; `estateinfo/ultramsg` (`{"instanceId","token","number"}`),
