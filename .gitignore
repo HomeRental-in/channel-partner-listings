@@ -43,3 +43,6 @@ next-env.d.ts
 /public/uploads
 .env.production
 .tmp-photos
+
+# outreach lead lists (business contact data; keep out of the repo)
+marketing/outreach/
