@@ -93,17 +93,17 @@ column). Reels: 3-second hold rate and shares matter more than likes.
 3. Paste the name, bio and link from §1; upload the logo.
 4. Post #1, #3 and #5 first.
 
-## 9. Ready to publish (images in `marketing/instagram/`)
+## 9. Ready to publish: 60 days of posts
 
-Regenerate or edit the cards with `node marketing/instagram/generate.cjs "$PWD"` (1080×1350, brand black/grey).
+`marketing/instagram/60-days/` holds 36 posts (65 images, 1080×1350) for Fri 11 Dec 2026 to Wed 10 Feb 2027, four a
+week (Mon, Wed, Fri, Sat). `calendar.md` in that folder lists each post's date, files and full caption with hashtags;
+`calendar.csv` is the same for a scheduler. Profile picture: `marketing/instagram/profile.png`.
 
-| Order | Files | Caption |
-|---|---|---|
-| 1 | `03-how-it-works-1…4.png` (carousel) | Stop sending 14 photos and a voice note. Send photos and a few lines on WhatsApp, type DONE, and get a listing page, PDF brochure and story video in under a minute. Free and unlimited for every channel partner. Say Hi on WhatsApp, link in bio. #channelpartner #realestateindia #propertydealer #realestatemarketing #whatsappmarketing #proptech |
-| 2 | `02-ai-calling-1…4.png` (carousel) | CP firms: every firm registered with EstateInfo gets 1,000 AI calling credits or one month free, whichever ends first. An AI voice agent makes live calls for your team. Your listings stay free. Register in under a minute: estateinfo.in/ai-calling (link in bio). #channelpartner #aicalling #realestateindia #realestateagentindia #proptech |
-| 3 | `01-zero-per-listing-1.png` (single) | ₹0 per listing. Unlimited listing pages, PDF brochures and story videos for channel partners. No card, no trial. Link in bio. #channelpartner #realestateindia #propertylisting #realtorindia |
+To change wording or dates, edit `POSTS` in `marketing/instagram/generate.cjs` and run
+`node marketing/instagram/generate.cjs "$PWD"`. Every claim on a card must match `src/lib/seo/facts.ts`.
 
-Profile picture: `profile.png`.
+Mix: 7 on how it works, 5 on AI calling, 5 for firms, 4 city posts, 1 buyer-tips carousel, 1 New Year post (1 Jan), the
+rest on what is included. Reels are not included: they need a real screen recording of the WhatsApp flow (§4).
 
 ## 10. The chain (who does what)
 
@@ -112,6 +112,6 @@ Profile picture: `profile.png`.
    while another account is signed in, which is why this step cannot be automated from Chrome.
 2. **You, in Chrome:** instagram.com → Switch → log in to `estateinfo.in`.
 3. **Claude in Chrome:** switch to a Business account, upload `profile.png`, set the name, bio and link from §1.
-4. **Claude in Chrome:** publish the three posts in §9 in that order, each with its caption.
+4. **Claude in Chrome:** publish each post in `60-days/calendar.md` on its date, with its caption.
 5. **Claude in Chrome, weekly:** generate the next cards from §3, publish, and report link clicks and
    `utm_source=instagram` registrations from `/admin/eoi`.
