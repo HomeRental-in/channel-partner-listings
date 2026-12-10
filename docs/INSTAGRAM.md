@@ -92,3 +92,26 @@ column). Reels: 3-second hold rate and shares matter more than likes.
 2. Settings → Account type → **Switch to professional** → Business → category Software.
 3. Paste the name, bio and link from §1; upload the logo.
 4. Post #1, #3 and #5 first.
+
+## 9. Ready to publish (images in `marketing/instagram/`)
+
+Regenerate or edit the cards with `node marketing/instagram/generate.cjs "$PWD"` (1080×1350, brand black/grey).
+
+| Order | Files | Caption |
+|---|---|---|
+| 1 | `03-how-it-works-1…4.png` (carousel) | Stop sending 14 photos and a voice note. Send photos and a few lines on WhatsApp, type DONE, and get a listing page, PDF brochure and story video in under a minute. Free and unlimited for every channel partner. Say Hi on WhatsApp, link in bio. #channelpartner #realestateindia #propertydealer #realestatemarketing #whatsappmarketing #proptech |
+| 2 | `02-ai-calling-1…4.png` (carousel) | CP firms: every firm registered with EstateInfo gets 1,000 AI calling credits or one month free, whichever ends first. An AI voice agent makes live calls for your team. Your listings stay free. Register in under a minute: estateinfo.in/ai-calling (link in bio). #channelpartner #aicalling #realestateindia #realestateagentindia #proptech |
+| 3 | `01-zero-per-listing-1.png` (single) | ₹0 per listing. Unlimited listing pages, PDF brochures and story videos for channel partners. No card, no trial. Link in bio. #channelpartner #realestateindia #propertylisting #realtorindia |
+
+Profile picture: `profile.png`.
+
+## 10. The chain (who does what)
+
+1. **You, on your phone (2 min):** Instagram → profile → menu → Add account → Create new account → username
+   `estateinfo.in`. Instagram's web sign-up asks for an email, a password and a verification code and will not open
+   while another account is signed in, which is why this step cannot be automated from Chrome.
+2. **You, in Chrome:** instagram.com → Switch → log in to `estateinfo.in`.
+3. **Claude in Chrome:** switch to a Business account, upload `profile.png`, set the name, bio and link from §1.
+4. **Claude in Chrome:** publish the three posts in §9 in that order, each with its caption.
+5. **Claude in Chrome, weekly:** generate the next cards from §3, publish, and report link clicks and
+   `utm_source=instagram` registrations from `/admin/eoi`.
