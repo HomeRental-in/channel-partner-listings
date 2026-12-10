@@ -8,6 +8,16 @@ export const dynamic = "force-dynamic";
 
 const MAX = 45000; // stay under the 50k-per-sitemap limit
 
+/** Every live storefront, listing, collection and project. Throws when the database is unreachable. */
+function loadDynamic() {
+  return Promise.all([
+    db.user.findMany({ where: { username: { not: null }, listings: { some: { status: "LIVE" } } }, select: { username: true, updatedAt: true }, take: 10000 }),
+    db.listing.findMany({ where: { status: "LIVE" }, select: { slug: true, updatedAt: true, user: { select: { username: true } } }, orderBy: { updatedAt: "desc" }, take: MAX }),
+    db.collection.findMany({ where: { listings: { some: { listing: { status: "LIVE" } } } }, select: { slug: true, updatedAt: true, user: { select: { username: true } } }, take: 5000 }),
+    db.project.findMany({ select: { slug: true, updatedAt: true }, take: 5000 }),
+  ]);
+}
+
 /** Marketing + city pages + every public CP storefront, listing, collection and project page. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -23,12 +33,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: rootUrl("/terms"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const [users, listings, collections, projects] = await Promise.all([
-    db.user.findMany({ where: { username: { not: null }, listings: { some: { status: "LIVE" } } }, select: { username: true, updatedAt: true }, take: 10000 }),
-    db.listing.findMany({ where: { status: "LIVE" }, select: { slug: true, updatedAt: true, user: { select: { username: true } } }, orderBy: { updatedAt: "desc" }, take: MAX }),
-    db.collection.findMany({ where: { listings: { some: { listing: { status: "LIVE" } } } }, select: { slug: true, updatedAt: true, user: { select: { username: true } } }, take: 5000 }),
-    db.project.findMany({ select: { slug: true, updatedAt: true }, take: 5000 }),
-  ]);
+  // The marketing URLs must always be served: if the database is unreachable, return them alone instead of a 500.
+  const rows = await loadDynamic().catch((err) => {
+    console.error("[sitemap] database read failed; serving marketing URLs only", err);
+    return null;
+  });
+  if (!rows) return marketing;
+  const [users, listings, collections, projects] = rows;
 
   const dynamicUrls: MetadataRoute.Sitemap = [
     ...projects.map((p) => ({ url: projectUrl(p.slug), lastModified: p.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
