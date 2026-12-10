@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Faq from "@/components/marketing/Faq";
 import HowItWorks from "@/components/marketing/HowItWorks";
+import AiCalling from "@/components/marketing/partners/AiCalling";
 import { cityFaqs } from "@/components/marketing/faqs";
 import { CITIES, cityBySlug } from "@/lib/seo/cities";
 import { getCityStats } from "@/lib/seo/cityStats";
@@ -129,6 +130,7 @@ export default async function CityPage({ params }: Props) {
       </section>
 
       <HowItWorks />
+      <AiCalling city={c.slug} />
 
       <section className="mk-wrap py-3 md:py-4" aria-labelledby="firm-title">
         <div className="mk-panel reveal text-white" style={{ background: "var(--ink)" }}>

@@ -4,7 +4,7 @@ import { startTransition, useActionState, useState, type FormEvent } from "react
 import { ArrowRight, Check } from "lucide-react";
 import clsx from "clsx";
 import { submitEoi, type EoiState } from "@/app/(marketing)/partners/actions";
-import { CURRENT_TOOLS, INVENTORY, MONTHLY_LINKS, TEAM_SIZES } from "@/lib/partners";
+import { AI_CALLING, CURRENT_TOOLS, INVENTORY, MONTHLY_LINKS, TEAM_SIZES } from "@/lib/partners";
 
 type CityOption = { slug: string; name: string };
 const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
@@ -112,13 +112,23 @@ export default function EoiForm({ cities, defaultCity }: { cities: CityOption[];
         </Field>
       </div>
 
+      <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-card)] bg-[var(--soft)] p-4">
+        <input type="checkbox" name="aiCalling" className="mt-1 h-4 w-4 flex-none accent-[var(--ink)]" />
+        <span className="text-sm">
+          <span className="font-medium">Add the free AI calling credits</span>
+          <span className="mk-muted block">
+            {AI_CALLING.offer}. Optional add-on; our team sets it up with you after registration.
+          </span>
+        </span>
+      </label>
+
       {state.error && (
         <p className="text-sm text-red-600" role="alert">
           {state.error}
         </p>
       )}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p className="mk-muted text-sm">Free for you and your whole team. We only use these details to contact you about onboarding.</p>
+        <p className="mk-muted text-sm">Listings are free for you and your whole team. We only use these details to contact you about onboarding.</p>
         <button type="submit" className="btn btn-dark justify-center text-base md:text-lg" disabled={pending}>
           {pending ? "Sending…" : "Register interest"} <ArrowRight size={18} />
         </button>

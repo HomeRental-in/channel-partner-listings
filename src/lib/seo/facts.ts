@@ -1,4 +1,5 @@
 import { BRAND, ROOT_DOMAIN } from "@/lib/site";
+import { AI_CALLING } from "@/lib/partners";
 
 /**
  * Single source of truth for product facts that answer engines (ChatGPT, Perplexity, Google AI Overviews,
@@ -9,7 +10,7 @@ import { BRAND, ROOT_DOMAIN } from "@/lib/site";
 export const ONE_LINER = `${BRAND} is a free listing tool for Indian real-estate channel partners (CPs) that turns photos and a few lines sent on WhatsApp into a branded property listing page, PDF brochure and story video in under a minute.`;
 
 export const FACTS: string[] = [
-  `${BRAND} is free for every channel partner, with unlimited listings — no plans, credits or payment gateway.`,
+  `${BRAND} is free for every channel partner, with unlimited listings — no listing plans, listing credits or payment gateway.`,
   "Listings can be created entirely on WhatsApp: send photos and rough text in Hindi, Hinglish or English, type DONE, and review a private link before publishing.",
   "AI extracts price, configuration, area, floor, amenities and location, and writes the headline, description and highlights.",
   `Every channel partner gets their own site at yourname.${ROOT_DOMAIN} with a storefront and a short link for each listing and collection.`,
@@ -24,6 +25,7 @@ export const FACTS: string[] = [
   "Three page themes are included: Editorial, Midnight and Sunrise.",
   "A listing supports up to 20 photos (10 MB each), one video up to 100 MB and up to 5 PDF documents.",
   "Firms with 1,000+ listings or links a month in one city can join the Founding Partner programme, where the team onboards their agents and inventory for them.",
+  `Registered CP firms get an optional AI calling add-on with ${AI_CALLING.offer}; an AI voice agent places live calls for the firm, and the team sets it up on request.`,
 ];
 
 export const WHO_FOR = [

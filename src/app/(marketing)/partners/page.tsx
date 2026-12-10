@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import WhyFirms from "@/components/marketing/partners/WhyFirms";
 import Tiers from "@/components/marketing/partners/Tiers";
+import AiCalling from "@/components/marketing/partners/AiCalling";
 import EoiForm from "@/components/marketing/partners/EoiForm";
 import Faq from "@/components/marketing/Faq";
 import { PARTNER_FAQS } from "@/components/marketing/faqs";
@@ -47,7 +48,7 @@ export default async function PartnersPage({ searchParams }: Props) {
           </h1>
           <p className="mk-body mk-muted mk-fade mx-auto mt-6 max-w-2xl">
             {BRAND} is the free listing tool for channel partners. For firms with large inventory, our team onboards your agents and
-            builds your pages for you — every unit, every project, under your brand. No credits, no per-listing fees.
+            builds your pages for you — every unit, every project, under your brand. No listing credits, no per-listing fees.
           </p>
           <div className="mk-fade mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#eoi" className="btn btn-dark text-base md:text-lg">
@@ -66,6 +67,7 @@ export default async function PartnersPage({ searchParams }: Props) {
       </section>
 
       <WhyFirms />
+      <AiCalling />
       <Tiers />
 
       <section id="onboarding" className="mk-wrap scroll-mt-24 py-3 md:py-4" aria-labelledby="onboarding-title">

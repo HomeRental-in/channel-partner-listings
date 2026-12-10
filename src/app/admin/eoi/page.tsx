@@ -98,6 +98,7 @@ export default async function EoiAdminPage({ searchParams }: Props) {
                   <span className={r.tier === "FOUNDING" ? "chip bg-ink text-white" : "chip"}>{TIERS[r.tier as keyof typeof TIERS]?.label ?? r.tier}</span>
                   <div className="mt-1">{r.score}/100</div>
                   <div className="text-muted">{(Array.isArray(r.currentTools) ? r.currentTools : []).join(", ")}</div>
+                  {r.aiCalling && <div className="chip mt-1">AI calling</div>}
                 </td>
                 <td className="text-muted p-3">
                   {Object.entries((r.source ?? {}) as Record<string, string>).map(([k, v]) => (

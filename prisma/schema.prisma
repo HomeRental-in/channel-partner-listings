@@ -415,6 +415,7 @@ model PartnerEoi {
   currentTools Json     @default("[]") // string[]
   reraNumber   String?
   message      String?
+  aiCalling    Boolean  @default(false) // asked for the free AI calling credits (add-on offer)
   tier         String // FOUNDING | GROWTH | PARTNER
   score        Int      @default(0) // 0–100, higher = bigger / faster to onboard
   status       String   @default("NEW") // NEW | CONTACTED | ONBOARDING | LIVE | DECLINED

@@ -20,6 +20,7 @@ property links from a single location** on the platform. Every link a buyer open
 | AEO: facts source | `src/lib/seo/facts.ts` | One canonical one-liner + fact list reused by llms.txt, JSON-LD (`SoftwareApplication.featureList`) and pages, so every engine sees identical claims. |
 | AEO: llms.txt | `/llms.txt`, `/llms-full.txt` | Markdown map of the site and full answer text for AI assistants. |
 | AEO: crawler access | `src/app/robots.ts` | Explicitly allows OpenAI, Perplexity, Anthropic, Google-Extended, Apple, Bing, Meta and Common Crawl bots on public pages. |
+| AI calling offer | `AI_CALLING` in `src/lib/partners.ts`, `src/components/marketing/partners/AiCalling.tsx`, EOI tick-box (`PartnerEoi.aiCalling`) | Registered CP firms get 1,000 AI calling credits or one month free. Offer + interest capture only; the voice agent is not wired into this app yet. |
 | Entry points | Nav "For CP firms", homepage band, footer city links | Internal links into `/partners` and every city page. |
 
 ### Launch checklist

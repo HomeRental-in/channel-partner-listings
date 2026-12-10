@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { TIERS } from "@/lib/partners";
+import { AI_CALLING, TIERS } from "@/lib/partners";
 
 const PERKS: Record<keyof typeof TIERS, string[]> = {
   FOUNDING: [
@@ -9,12 +9,14 @@ const PERKS: Record<keyof typeof TIERS, string[]> = {
     "Founding Partner badge on your pages and our city page",
     "First access to Co-Agent links and new features",
     "Quarterly review of what your buyers open and tap",
+    `AI calling add-on: ${AI_CALLING.offer}`,
   ],
   GROWTH: [
     "Onboarding call for your whole team",
     "Project pages built from your developer brochures",
     "Agency storefront and per-agent analytics",
     "Priority support on WhatsApp",
+    `AI calling add-on: ${AI_CALLING.offer}`,
   ],
   PARTNER: ["Unlimited listings from WhatsApp or web", "Your own site, PDF brochure and story video", "Daily WhatsApp report at 8 am"],
 };
@@ -28,10 +30,10 @@ export default function Tiers() {
           <p className="mk-label reveal">Programme</p>
           <div>
             <h2 id="tiers-title" className="mk-h2 reveal max-w-2xl">
-              Free for everyone. Hands-on onboarding for the firms that move the most inventory.
+              Listings free for everyone. Hands-on onboarding for the firms that move the most inventory.
             </h2>
             <p className="mk-body mk-muted reveal mt-5 max-w-2xl" data-delay="0.05">
-              There are no plans or credits. Tiers decide how much of the setup our team does for you. We take a limited number
+              Listings have no plans or credits. Tiers decide how much of the setup our team does for you. We take a limited number
               of Founding Partners per city so each one is onboarded properly.
             </p>
           </div>

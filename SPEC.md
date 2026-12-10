@@ -9,7 +9,9 @@ Competitors we match feature-for-feature: estatedeck.in and propsite.in. See "Pa
 
 ## Non-negotiables
 
-1. **Free.** No credits, no plans, no payment gateway, no "credits left" UI anywhere.
+1. **Free.** No credits, no plans, no payment gateway, no "credits left" UI anywhere for listings.
+   Exception (2026-12-10): AI calling is an optional add-on for registered CP firms with a free allowance
+   (`AI_CALLING` in `src/lib/partners.ts`). Today it is a marketing offer + EOI tick-box only; the voice agent is not wired in.
 2. **No buyer PII.** We never ask a buyer for name/phone/email. The only buyer-adjacent data is the optional
    `?n=` first-name query parameter a CP appends to a link, which is stripped from the URL before any pixel fires
    and is never sent to Meta or written to server logs.

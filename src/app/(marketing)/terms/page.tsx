@@ -24,8 +24,12 @@ export default function TermsPage() {
 
         <h2>Free, with no catch</h2>
         <p>
-          The product is free. There are no plans, credits, trials or paid features, and we will not ask you for a card. If that
-          ever changes we will tell you in advance and you will be able to export your listings first.
+          Listings are free. There are no listing plans, listing credits or trials, and we will not ask you for a card to publish
+          or share a listing. If that ever changes we will tell you in advance and you will be able to export your listings first.
+        </p>
+        <p>
+          AI calling is a separate, optional add-on for registered firms. It comes with a free allowance of credits; when that
+          ends, calling stops unless you choose to continue, and we will tell you the price before anything is charged.
         </p>
 
         <h2>Your account</h2>

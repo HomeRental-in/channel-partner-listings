@@ -1,4 +1,6 @@
 /** FAQ copy lives outside the client component so server pages can also emit it as FAQPage JSON-LD. */
+import { AI_CALLING } from "@/lib/partners";
+
 export type FaqItem = { q: string; a: string };
 
 export const HOME_FAQS: FaqItem[] = [
@@ -48,6 +50,10 @@ export const PARTNER_FAQS: FaqItem[] = [
   {
     q: "How is this different from EstateDeck or PropSite?",
     a: "Feature for feature it covers listing pages, PDF brochures, story images and video, collections, project pages and analytics — without per-listing credits, so a firm sharing thousands of links a month pays nothing.",
+  },
+  {
+    q: "What is the AI calling offer for CP firms?",
+    a: `Every CP firm registered with us gets ${AI_CALLING.offer}. An AI voice agent places live calls for your team. It is an optional add-on that our team sets up with you; listings stay free with no credits, and nothing is charged unless you choose to continue after the free credits.`,
   },
   {
     q: "How quickly can we go live?",

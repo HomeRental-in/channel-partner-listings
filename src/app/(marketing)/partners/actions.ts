@@ -30,6 +30,7 @@ export async function submitEoi(_prev: EoiState, form: FormData): Promise<EoiSta
     currentTools: form.getAll("currentTools").map(String),
     reraNumber: form.get("reraNumber") || undefined,
     message: form.get("message") || undefined,
+    aiCalling: form.get("aiCalling") === "on",
   });
   const phone = normalizePhone(String(form.get("phone") ?? ""));
   if (!parsed.success || !phone) {
@@ -60,6 +61,7 @@ export async function submitEoi(_prev: EoiState, form: FormData): Promise<EoiSta
     currentTools: e.currentTools as Prisma.InputJsonValue,
     reraNumber: e.reraNumber ?? null,
     message: e.message ?? null,
+    aiCalling: e.aiCalling,
     tier,
     score,
     source: source as Prisma.InputJsonValue,
@@ -75,6 +77,7 @@ export async function submitEoi(_prev: EoiState, form: FormData): Promise<EoiSta
     `${e.agencyName} · ${e.contactName} · ${phone}`,
     `${cityName}${localities.length ? ` — ${localities.slice(0, 4).join(", ")}` : ""}`,
     `Inventory ${bucketLabel("inventory", e.inventory)} · links/mo ${bucketLabel("links", e.monthlyLinks)} · team ${bucketLabel("team", e.teamSize)}`,
+    ...(e.aiCalling ? ["Wants the free AI calling credits"] : []),
     rootUrl("/admin/eoi"),
   ].join("\n");
   const ack =

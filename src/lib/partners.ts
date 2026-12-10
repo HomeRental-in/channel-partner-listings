@@ -40,6 +40,15 @@ export const TIERS = {
 } as const;
 export type Tier = keyof typeof TIERS;
 
+/**
+ * AI calling add-on offer for registered CP firms. Listings stay free with no credits; this is a separate,
+ * optional add-on set up by our team (the voice agent is not wired into this app yet). One place for the wording.
+ */
+export const AI_CALLING = {
+  freeCredits: 1000,
+  offer: "1,000 AI calling credits or one month free, whichever ends first",
+} as const;
+
 export const EOI_STATUSES = ["NEW", "CONTACTED", "ONBOARDING", "LIVE", "DECLINED"] as const;
 
 const ids = (b: Bucket[]) => b.map((x) => x.id) as [string, ...string[]];
@@ -59,6 +68,7 @@ export const eoiSchema = z.object({
   currentTools: z.array(z.string()).max(CURRENT_TOOLS.length).default([]),
   reraNumber: z.string().trim().max(60).optional(),
   message: z.string().trim().max(1000).optional(),
+  aiCalling: z.boolean().default(false),
 });
 export type EoiInput = z.infer<typeof eoiSchema>;
 
