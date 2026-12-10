@@ -95,15 +95,16 @@ column). Reels: 3-second hold rate and shares matter more than likes.
 
 ## 9. Ready to publish: 60 days of posts
 
-`marketing/instagram/60-days/` holds 36 posts (65 images, 1080×1350) for Fri 11 Dec 2026 to Wed 10 Feb 2027, four a
+`marketing/instagram/60-days/` holds 36 posts (96 images, 1080×1350) for Fri 11 Dec 2026 to Wed 10 Feb 2027, four a
 week (Mon, Wed, Fri, Sat). `calendar.md` in that folder lists each post's date, files and full caption with hashtags;
 `calendar.csv` is the same for a scheduler. Profile picture: `marketing/instagram/profile.png`.
 
 To change wording or dates, edit `POSTS` in `marketing/instagram/generate.cjs` and run
 `node marketing/instagram/generate.cjs "$PWD"`. Every claim on a card must match `src/lib/seo/facts.ts`.
 
-Mix: 7 on how it works, 5 on AI calling, 5 for firms, 4 city posts, 1 buyer-tips carousel, 1 New Year post (1 Jan), the
-rest on what is included. Reels are not included: they need a real screen recording of the WhatsApp flow (§4).
+Mix: 16 AI calling carousels (one in roughly every other slot, including one each for Gurugram, Pune, Noida and
+Mumbai), 20 posts on listings, firms and buyer tips, and a New Year post on 1 Jan. Reels are not included: they need a
+real screen recording of the WhatsApp flow (§4).
 
 ## 10. The chain (who does what)
 

@@ -22,7 +22,7 @@ const TAGS = {
 const LINK = "Link in bio.";
 
 /** e = eyebrow, h = headline, s = supporting line. One card = single post; several = carousel. */
-const POSTS = [
+const ALL = [
   { slug: "how-it-works", tags: "how", foot: "estateinfo.in", caption: "Stop sending 14 photos and a voice note. Send photos and a few lines on WhatsApp, type DONE, and get a listing page, PDF brochure and story video in under a minute. Free and unlimited for every channel partner. Say Hi on WhatsApp.",
     cards: [
       { e: "Channel partners", h: "Stop sending 14 photos and a voice note.", s: "Send one link instead." },
@@ -97,24 +97,14 @@ const POSTS = [
       { e: "Each agent", h: "Their own link and contact card.", s: "Their photo, their WhatsApp button." },
       { e: "The agency", h: "One shared storefront.", s: "And a member list for the whole team." },
     ] },
-  { slug: "three-themes", tags: "core", foot: "estateinfo.in", caption: "Three page themes are included: Editorial, Midnight and Sunrise. Pick the one that suits the property.",
-    cards: [{ e: "Three looks", h: "Editorial. Midnight. Sunrise.", s: "Pick the theme that suits the property." }] },
   { slug: "project-pages", tags: "firm", foot: "estateinfo.in", caption: "Upload a developer brochure once. AI pulls out the configurations, payment plan, floor plans and amenities into a project page, and channel partners copy it into their own listing with their own contact card.",
     cards: [
       { e: "Project pages", h: "Upload a developer brochure once.", s: "A PDF is all it needs." },
       { e: "AI extracts", h: "Configurations, payment plan, floor plans, amenities.", s: "Straight from the brochure." },
       { e: "Your team", h: "Copies it into their own listing.", s: "With their own contact card." },
     ] },
-  { slug: "city-gurugram", tags: "core", foot: "estateinfo.in/channel-partners/gurugram", caption: "Channel partners in Gurugram: one link per unit, in every micro-market you work. Free listing pages, PDF brochures and story videos from a WhatsApp message.",
-    cards: [{ e: "Gurugram", h: "Channel partners in Gurugram: one link per unit.", s: "In every micro-market you work. Free." }] },
   { slug: "collections", tags: "how", foot: "estateinfo.in", caption: "Five options for one buyer? Bundle them into a collection and send one link instead of five.",
     cards: [{ e: "Collections", h: "Five options for one buyer? Send one link.", s: "Bundle several listings into a single collection." }] },
-  { slug: "no-card-no-trial", tags: "core", foot: "estateinfo.in", caption: "No card. No trial. No listing credits. Listing pages are free and unlimited for every channel partner.",
-    cards: [{ e: "Pricing", h: "No card.|No trial.|No listing credits.", s: "Free and unlimited for every channel partner." }] },
-  { slug: "city-pune", tags: "core", foot: "estateinfo.in/channel-partners/pune", caption: "Channel partners in Pune: turn a WhatsApp message into a listing page, PDF brochure and story video in under a minute. Free.",
-    cards: [{ e: "Pune", h: "Channel partners in Pune: one link per unit.", s: "From a WhatsApp message. Free." }] },
-  { slug: "twenty-photos", tags: "how", foot: "estateinfo.in", caption: "Each listing holds up to 20 photos, a video and up to 5 PDF documents, so the floor plan and price sheet travel with the link.",
-    cards: [{ e: "Room for everything", h: "20 photos, a video and 5 documents per listing.", s: "Floor plan and price sheet travel with the link." }] },
   { slug: "you-own-the-enquiry", tags: "core", foot: "estateinfo.in", caption: "Who owns the buyer enquiry? You do. Buyers tap WhatsApp or Call and reach you directly. We never sit in between.",
     cards: [{ e: "Your buyers", h: "Who owns the enquiry? You do.", s: "We never sit between you and your buyer." }] },
   { slug: "ai-calling-plain-terms", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "AI calling for CP firms, in plain terms: 1,000 credits or one month free, whichever ends first. Calling stops there unless you choose to continue, and your listings stay free either way.",
@@ -123,32 +113,98 @@ const POSTS = [
       { e: "Free allowance", h: "1,000 credits or one month.", s: "Whichever ends first." },
       { e: "After that", h: "Calling stops unless you choose to continue.", s: "Your listings stay free either way." },
     ] },
-  { slug: "under-a-minute", tags: "how", foot: "estateinfo.in", caption: "Photos in, link out, in under a minute. Send your next property on WhatsApp and see for yourself.",
-    cards: [{ e: "Speed", h: "Photos in.|Link out.|Under a minute.", s: "Send your next property on WhatsApp." }] },
-  { slug: "city-noida", tags: "core", foot: "estateinfo.in/channel-partners/noida", caption: "Channel partners in Noida: one link per unit, with your own WhatsApp and Call buttons. Free listing pages from a WhatsApp message.",
-    cards: [{ e: "Noida", h: "Channel partners in Noida: one link per unit.", s: "With your own WhatsApp and Call buttons. Free." }] },
-  { slug: "your-contact-card", tags: "firm", foot: "estateinfo.in", caption: "Every page you share carries your own contact card: your photo, your name and your WhatsApp and Call buttons.",
-    cards: [{ e: "Your name on it", h: "Your contact card on every page you share.", s: "Your photo, your name, your WhatsApp button." }] },
   { slug: "forward-vs-link", tags: "how", foot: "estateinfo.in", caption: "A forward gets buried in the chat. A link stays one tap away, with the price, photos and your number in the same place every time.",
     cards: [
       { e: "The problem", h: "A forward gets buried in the chat.", s: "Photos, then more photos, then a voice note." },
       { e: "The fix", h: "A link stays one tap away.", s: "Price, photos and your number in one place." },
     ] },
-  { slug: "city-mumbai", tags: "core", foot: "estateinfo.in/channel-partners/mumbai", caption: "Channel partners in Mumbai: a listing page, PDF brochure and story video for every unit, made from a WhatsApp message. Free.",
-    cards: [{ e: "Mumbai", h: "Channel partners in Mumbai: one link per unit.", s: "Page, PDF and story video. Free." }] },
-  { slug: "morning-report", tags: "how", foot: "estateinfo.in", caption: "Every morning at 8, a short report lands on your WhatsApp with yesterday's views, taps and brochure downloads.",
-    cards: [{ e: "Daily report", h: "8 am. Yesterday's views, taps and downloads.", s: "On WhatsApp, before your first call." }] },
   { slug: "firms-pay-nothing", tags: "firm", foot: "estateinfo.in/partners", caption: "5,000 links a month costs a firm ₹0. Listing pages are free at any volume: a firm pays the same as a solo broker, which is nothing.",
     cards: [{ e: "For CP firms", h: "5,000 links|a month. ₹0.", s: "A firm pays the same as a solo broker: nothing." }] },
-  { slug: "works-in-whatsapp", tags: "how", foot: "estateinfo.in", caption: "Listings are created entirely on WhatsApp: send photos and a few lines, type DONE, and review a private link before you publish.",
-    cards: [{ e: "No new app", h: "It works inside WhatsApp.", s: "Send, type DONE, review a private link, publish." }] },
-  { slug: "ai-calling-reminder", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "CP firms: your 1,000 free AI calling credits are waiting. Register your firm in five fields and our team sets it up with you on WhatsApp.",
-    cards: [{ e: "For CP firms", h: "Your 1,000 free AI calling credits are waiting.", s: "Register your firm in five fields." }] },
-  { slug: "story-image", tags: "how", foot: "estateinfo.in", caption: "Every listing also comes with a 1080×1920 story image, sized for WhatsApp Status and Instagram Stories.",
-    cards: [{ e: "Included", h: "A story image for every listing.", s: "1080×1920, ready for WhatsApp Status and Instagram Stories." }] },
   { slug: "say-hi", tags: "core", foot: "estateinfo.in", caption: "Say Hi on WhatsApp and send your first property. You get a listing page, PDF brochure and story video back. Free.",
     cards: [{ e: "Start today", h: "Say Hi on WhatsApp. Send your first property.", s: "Page, PDF brochure and story video. Free." }] },
+  { slug: "ai-calling-picked-up", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "How many of today's calls will get picked up? Dialling is the slow part of a CP firm's day. Let an AI voice agent place the live calls so your team talks to the people who answer. Try it free: 1,000 credits or one month, whichever ends first.",
+    cards: [
+      { e: "For CP firms", h: "How many of today's calls will get picked up?", s: "A question for every CP firm." },
+      { e: "The slow part", h: "Dialling is the slow part.", s: "Hours go into calls that never connect." },
+      { e: "The idea", h: "Let an AI voice agent place the calls.", s: "Live phone calls, on your firm's behalf." },
+      { e: "Try it free", h: "1,000 credits or one month.", s: "Register your firm in five fields." },
+    ] },
+  { slug: "ai-calling-five-questions", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "Five questions CP firms ask about AI calling. Is it a real phone call? Yes, the agent places live calls on your firm's behalf. Who does it call? The people your firm asks it to. What does it cost? 1,000 credits or one month free. After that? Calling stops unless you choose to continue, and you are told the price first. How do we start? Register in five fields.",
+    cards: [
+      { e: "For CP firms", h: "AI calling: 5 questions CP firms ask.", s: "Short answers inside." },
+      { e: "1 of 5", h: "Is it a real phone call?", s: "Yes. The agent places live calls on your firm's behalf." },
+      { e: "2 of 5", h: "Who does it call?", s: "The people your firm asks it to, on numbers you provide." },
+      { e: "3 of 5", h: "What does it cost?", s: "1,000 credits or one month free, whichever ends first." },
+      { e: "4 of 5", h: "And after that?", s: "Calling stops unless you choose to continue. You are told the price first." },
+      { e: "5 of 5", h: "How do we start?", s: "Register your firm in five fields." },
+    ] },
+  { slug: "ai-calling-before-you-hire", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "Before you hire two more telecallers, try this first: 1,000 AI calling credits, free for registered CP firms. An AI voice agent makes live calls for your team. See what it does for your firm, then decide.",
+    cards: [
+      { e: "For CP firms", h: "Before you hire two more telecallers.", s: "Try this first." },
+      { e: "The offer", h: "1,000 AI calling credits. Free.", s: "An AI voice agent makes live calls for your team." },
+      { e: "No lock-in", h: "See what it does for your firm, then decide.", s: "Calling stops unless you choose to continue." },
+    ] },
+  { slug: "ai-calling-done-right", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "AI calling done right, in three rules. Call only people who agreed to hear from your firm. Decide what the agent says before it dials; we agree that with you during setup. And let your team take over the people who want to talk.",
+    cards: [
+      { e: "For CP firms", h: "AI calling, done right: 3 rules.", s: "Save this before you start." },
+      { e: "Rule 1", h: "Call only people who agreed to hear from you.", s: "Give the agent contacts who asked for a call." },
+      { e: "Rule 2", h: "Decide what it says before it dials.", s: "We agree that with you during setup." },
+      { e: "Rule 3", h: "Let your team take the interested ones.", s: "The agent dials. Your people talk." },
+    ] },
+  { slug: "ai-calling-five-fields", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "Claiming 1,000 free AI calling credits takes five fields: your name, firm, WhatsApp number, city and team size. That is the whole form. We reply on WhatsApp within one working day and set it up with you.",
+    cards: [
+      { e: "For CP firms", h: "1,000 AI calling credits take five fields to claim.", s: "Under a minute." },
+      { e: "The whole form", h: "Name.|Firm.|WhatsApp number.|City.|Team size.", s: "Nothing else to fill in." },
+      { e: "Then", h: "We reply on WhatsApp within one working day.", s: "And set it up with you." },
+    ] },
+  { slug: "ai-calling-cost-later", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "\"Will it cost me later?\" Not unless you say so. When the free allowance ends, AI calling stops. You are told the price before anything is charged, and your listings stay free either way.",
+    cards: [
+      { e: "A fair question", h: "\"Will it cost me later?\"", s: "What CP firms ask first about AI calling." },
+      { e: "The answer", h: "Not unless you say so.", s: "When the free allowance ends, calling stops." },
+      { e: "And", h: "You are told the price before anything is charged.", s: "Your listings stay free either way." },
+    ] },
+  { slug: "ai-calling-two-tools", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "Two tools for one CP firm. Free listing pages for everything you share: a page, PDF brochure and story video from a WhatsApp message. And an AI voice agent for the calls, with 1,000 credits or one month free.",
+    cards: [
+      { e: "For CP firms", h: "Two tools for one CP firm.", s: "One for sharing. One for calling." },
+      { e: "Sharing", h: "Free listing pages for everything you share.", s: "Page, PDF brochure and story video, from WhatsApp." },
+      { e: "Calling", h: "An AI voice agent for the calls.", s: "1,000 credits or one month free." },
+    ] },
+  { slug: "ai-calling-monday", tags: "ai", foot: "estateinfo.in/ai-calling", caption: "Monday's call list is long. It does not have to be your team's whole day. Let an AI voice agent start dialling: live calls on your firm's behalf, with 1,000 credits free for registered CP firms.",
+    cards: [
+      { e: "For CP firms", h: "Monday's call list is long.", s: "It does not have to be your team's whole day." },
+      { e: "The idea", h: "Let the AI voice agent start dialling.", s: "Live calls, on your firm's behalf." },
+      { e: "The offer", h: "1,000 credits free for registered CP firms.", s: "Register in five fields." },
+    ] },
+  { slug: "ai-calling-founding-partners", tags: "ai", foot: "estateinfo.in/partners", caption: "Founding Partners get both. We build your inventory for you, every unit on its own link under your brand, and your firm gets 1,000 AI calling credits or one month free, whichever ends first.",
+    cards: [
+      { e: "For large CP firms", h: "Founding Partners get both.", s: "Inventory built for you, and AI calling." },
+      { e: "One", h: "We build your inventory for you.", s: "Every unit on its own link, under your brand." },
+      { e: "Two", h: "Plus 1,000 AI calling credits, free.", s: "Or one month, whichever ends first." },
+    ] },
+  ...["Gurugram", "Pune", "Noida", "Mumbai"].map((city) => ({
+    slug: `ai-calling-${city.toLowerCase()}`, tags: "ai", foot: `estateinfo.in/ai-calling?city=${city.toLowerCase()}`,
+    caption: `CP firms in ${city}: every firm registered with EstateInfo gets 1,000 AI calling credits or one month free, whichever ends first. An AI voice agent makes live calls for your team, and your listings stay free. Register your ${city} firm in five fields.`,
+    cards: [
+      { e: city, h: `CP firms in ${city}: 1,000 AI calling credits free.`, s: "For every firm registered with EstateInfo." },
+      { e: "What it is", h: "An AI voice agent makes live calls for your team.", s: "Your listings stay free, with no credits." },
+      { e: "How to claim", h: `Register your ${city} firm in five fields.`, s: "We reply on WhatsApp within one working day." },
+    ],
+  })),
 ];
+
+/** Final running order: an AI calling carousel in roughly every other slot; the New Year post stays on 1 Jan (13th). */
+const AI_ORDER = ["ai-calling-offer", "ai-calling-picked-up", "ai-calling-how-to-claim", "ai-calling-gurugram", "ai-calling-five-questions", "ai-calling-plain-terms", "ai-calling-monday", "ai-calling-pune", "ai-calling-done-right", "ai-calling-five-fields", "ai-calling-cost-later", "ai-calling-noida", "ai-calling-two-tools", "ai-calling-before-you-hire", "ai-calling-mumbai", "ai-calling-founding-partners"];
+const AI_SLOTS = [1, 3, 5, 7, 9, 11, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32];
+function runningOrder() {
+  const bySlug = new Map(ALL.map((p) => [p.slug, p]));
+  const final = new Array(ALL.length);
+  AI_ORDER.forEach((slug, i) => { final[AI_SLOTS[i]] = bySlug.get(slug); });
+  final[12] = bySlug.get("new-year");
+  const rest = ALL.filter((p) => p.tags !== "ai" && p.slug !== "new-year");
+  for (let i = 0; i < final.length; i++) if (!final[i]) final[i] = rest.shift();
+  if (final.some((p) => !p) || rest.length) throw new Error("running order does not cover every post");
+  return final;
+}
 
 // ---------- rendering ----------
 const W = 1080, H = 1350, PAD = 90, F = "Helvetica Neue, Helvetica, Arial, sans-serif";
@@ -206,6 +262,7 @@ function schedule(n) {
 }
 
 (async () => {
+  const POSTS = runningOrder();
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   const dates = schedule(POSTS.length);
