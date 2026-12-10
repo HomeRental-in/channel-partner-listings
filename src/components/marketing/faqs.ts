@@ -92,7 +92,7 @@ export const AI_CALLING_FAQS: FaqItem[] = [
   },
   {
     q: "Who can claim it?",
-    a: "Any channel partner firm or agency that registers with us. Fill in the form on this page with the AI calling box ticked and our team contacts you on WhatsApp within one working day.",
+    a: "Any channel partner firm or agency that registers with us. Fill in the five-field form on this page and our team contacts you on WhatsApp within one working day.",
   },
   {
     q: "Who does the agent call?",

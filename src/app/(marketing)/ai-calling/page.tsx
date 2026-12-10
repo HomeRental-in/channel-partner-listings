@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: "Register your firm", body: "Two minutes. Tell us your city, your team size and the inventory you carry. The AI calling box is already ticked." },
+  { title: "Register your firm", body: "Five fields, under a minute: your name, firm, WhatsApp number, city and team size." },
   { title: "We set it up with you", body: "Your partnerships manager messages you on WhatsApp within one working day to agree what the agent should say and who it should call." },
   { title: "The agent makes live calls", body: "It places real phone calls on your firm's behalf, so your team spends its time on the people who pick up and want to talk." },
   { title: "You decide what happens next", body: "The free allowance ends when the credits or the month run out, whichever comes first. Calling stops there unless you choose to continue." },
@@ -131,7 +131,7 @@ export default async function AiCallingPage({ searchParams }: Props) {
                 one working day.
               </p>
             </div>
-            <EoiForm cities={cities} defaultCity={defaultCity} defaultAiCalling />
+            <EoiForm cities={cities} defaultCity={defaultCity} aiCalling="always" />
           </div>
         </div>
       </section>

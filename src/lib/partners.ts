@@ -52,7 +52,7 @@ export const AI_CALLING = {
 export const EOI_STATUSES = ["NEW", "CONTACTED", "ONBOARDING", "LIVE", "DECLINED"] as const;
 
 const ids = (b: Bucket[]) => b.map((x) => x.id) as [string, ...string[]];
-const rank = (b: Bucket[], id: string) => Math.max(0, b.findIndex((x) => x.id === id)) / (b.length - 1);
+const rank = (b: Bucket[], id: string | undefined) => Math.max(0, b.findIndex((x) => x.id === id)) / (b.length - 1);
 
 export const eoiSchema = z.object({
   contactName: z.string().trim().min(2, "Please enter your name.").max(80),
@@ -63,8 +63,9 @@ export const eoiSchema = z.object({
   city: z.string().trim().min(2, "Choose your main city.").max(60),
   localities: z.string().trim().max(400).optional(),
   teamSize: z.enum(ids(TEAM_SIZES), { message: "Choose your team size." }),
-  inventory: z.enum(ids(INVENTORY), { message: "Choose how many listings you carry." }),
-  monthlyLinks: z.enum(ids(MONTHLY_LINKS), { message: "Choose how many links you share." }),
+  // Not asked on the public form any more (five fields only); the team fills these in on the onboarding call.
+  inventory: z.enum(ids(INVENTORY)).optional(),
+  monthlyLinks: z.enum(ids(MONTHLY_LINKS)).optional(),
   currentTools: z.array(z.string()).max(CURRENT_TOOLS.length).default([]),
   reraNumber: z.string().trim().max(60).optional(),
   message: z.string().trim().max(1000).optional(),
@@ -78,7 +79,7 @@ export function scoreEoi(e: Pick<EoiInput, "teamSize" | "inventory" | "monthlyLi
   const links = rank(MONTHLY_LINKS, e.monthlyLinks);
   const team = rank(TEAM_SIZES, e.teamSize);
   const score = Math.round(inv * 40 + links * 35 + team * 15 + (e.reraNumber ? 5 : 0) + (e.localities.length ? 5 : 0));
-  const big = (id: string) => id === "1000-4999" || id === "5000+";
+  const big = (id: string | undefined) => id === "1000-4999" || id === "5000+";
   const tier: Tier =
     big(e.inventory) || big(e.monthlyLinks) || e.teamSize === "200+"
       ? "FOUNDING"
@@ -90,7 +91,7 @@ export function scoreEoi(e: Pick<EoiInput, "teamSize" | "inventory" | "monthlyLi
 
 export function bucketLabel(kind: "team" | "inventory" | "links", id: string) {
   const list = kind === "team" ? TEAM_SIZES : kind === "inventory" ? INVENTORY : MONTHLY_LINKS;
-  return list.find((b) => b.id === id)?.label ?? id;
+  return list.find((b) => b.id === id)?.label ?? (id || "not asked");
 }
 
 export function splitLocalities(raw: string | undefined) {

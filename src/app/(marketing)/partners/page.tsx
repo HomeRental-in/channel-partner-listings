@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: "Register interest", body: "Two minutes. Tell us your city, micro-markets and how much inventory you carry." },
+  { title: "Register interest", body: "Five fields, under a minute: your name, firm, WhatsApp number, city and team size." },
   { title: "A 20-minute call", body: "Your partnerships manager maps your projects, agents and the links you share most." },
   { title: "We build your inventory", body: "Send brochures, inventory sheets or photo folders. We turn them into project pages and listings for your agents." },
   { title: "Your team shares links", body: "Agents join with your agency code and start sharing from WhatsApp. You see every open and tap." },

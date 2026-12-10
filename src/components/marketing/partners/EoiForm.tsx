@@ -4,12 +4,12 @@ import { startTransition, useActionState, useState, type FormEvent } from "react
 import { ArrowRight, Check } from "lucide-react";
 import clsx from "clsx";
 import { submitEoi, type EoiState } from "@/app/(marketing)/partners/actions";
-import { AI_CALLING, CURRENT_TOOLS, INVENTORY, MONTHLY_LINKS, TEAM_SIZES } from "@/lib/partners";
+import { AI_CALLING, TEAM_SIZES } from "@/lib/partners";
 
 type CityOption = { slug: string; name: string };
 const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
 
-export default function EoiForm({ cities, defaultCity, defaultAiCalling = false }: { cities: CityOption[]; defaultCity?: string; defaultAiCalling?: boolean }) {
+export default function EoiForm({ cities, defaultCity, aiCalling = "optional" }: { cities: CityOption[]; defaultCity?: string; aiCalling?: "optional" | "always" }) {
   const [state, action, pending] = useActionState<EoiState, FormData>(submitEoi, { ok: false });
   const [city, setCity] = useState(defaultCity && cities.some((c) => c.slug === defaultCity) ? defaultCity : "");
   const err = state.fieldErrors ?? {};
@@ -52,17 +52,11 @@ export default function EoiForm({ cities, defaultCity, defaultAiCalling = false 
         <Field label="Your name" error={err.contactName}>
           <input name="contactName" className="input" autoComplete="name" required />
         </Field>
-        <Field label="Role" optional>
-          <input name="role" className="input" placeholder="Founder, Sales head…" />
-        </Field>
         <Field label="Firm / agency name" error={err.agencyName}>
           <input name="agencyName" className="input" autoComplete="organization" required />
         </Field>
         <Field label="WhatsApp number" error={err.phone}>
           <input name="phone" className="input" type="tel" inputMode="tel" autoComplete="tel" placeholder="98xxxxxxxx" required />
-        </Field>
-        <Field label="Email" optional error={err.email}>
-          <input name="email" className="input" type="email" autoComplete="email" />
         </Field>
         <Field label="Main city" error={err.city}>
           <select name={city === "other" ? undefined : "city"} className="input" value={city} onChange={(e) => setCity(e.target.value)} required>
@@ -82,45 +76,24 @@ export default function EoiForm({ cities, defaultCity, defaultAiCalling = false 
             <input name="city" className="input" required />
           </Field>
         )}
-        <Field label="Micro-markets you dominate" optional hint="Comma separated, e.g. Dwarka Expressway, Sector 65" className="md:col-span-2">
-          <input name="localities" className="input" />
-        </Field>
       </div>
 
-      <Choice name="inventory" legend="Active listings / units you carry in this city" options={INVENTORY} error={err.inventory} />
-      <Choice name="monthlyLinks" legend="Property links your team shares a month" options={MONTHLY_LINKS} error={err.monthlyLinks} />
       <Choice name="teamSize" legend="Team size (sales + sourcing)" options={TEAM_SIZES} error={err.teamSize} />
 
-      <fieldset>
-        <legend className="mb-2 text-sm font-medium">What do you use today? <span className="mk-muted font-normal">(optional)</span></legend>
-        <div className="flex flex-wrap gap-2">
-          {CURRENT_TOOLS.map((t) => (
-            <label key={t} className="chip cursor-pointer has-[:checked]:bg-ink has-[:checked]:text-white">
-              <input type="checkbox" name="currentTools" value={t} className="sr-only" />
-              {t}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field label="RERA agent number" optional>
-          <input name="reraNumber" className="input" />
-        </Field>
-        <Field label="Anything we should know?" optional>
-          <input name="message" className="input" placeholder="Developers you represent, launches coming up…" />
-        </Field>
-      </div>
-
-      <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-card)] bg-[var(--soft)] p-4">
-        <input type="checkbox" name="aiCalling" defaultChecked={defaultAiCalling} className="mt-1 h-4 w-4 flex-none accent-[var(--ink)]" />
-        <span className="text-sm">
-          <span className="font-medium">Add the free AI calling credits</span>
-          <span className="mk-muted block">
-            {AI_CALLING.offer}. Optional add-on; our team sets it up with you after registration.
+      {/* Five fields only. On the AI calling page the add-on is implied, so it is sent without a visible control. */}
+      {aiCalling === "always" ? (
+        <input type="hidden" name="aiCalling" value="on" />
+      ) : (
+        <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-card)] bg-[var(--soft)] p-4">
+          <input type="checkbox" name="aiCalling" className="mt-1 h-4 w-4 flex-none accent-[var(--ink)]" />
+          <span className="text-sm">
+            <span className="font-medium">Add the free AI calling credits</span>
+            <span className="mk-muted block">
+              {AI_CALLING.offer}. Optional add-on; our team sets it up with you after registration.
+            </span>
           </span>
-        </span>
-      </label>
+        </label>
+      )}
 
       {state.error && (
         <p className="text-sm text-red-600" role="alert">
