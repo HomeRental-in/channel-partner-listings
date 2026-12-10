@@ -18,6 +18,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Company",
     links: [
       { href: "/partners", label: "Founding Partners" },
+      { href: "/ai-calling", label: "AI calling" },
       { href: "/channel-partners", label: "Cities" },
       { href: "/answers", label: "Answers" },
       { href: "/#faq", label: "FAQ" },

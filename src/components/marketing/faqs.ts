@@ -83,3 +83,31 @@ export function cityFaqs(city: { name: string; localities: string[] }): FaqItem[
     },
   ];
 }
+
+/** /ai-calling landing page. Keep to what is true today: an offer set up by our team, not a self-serve feature. */
+export const AI_CALLING_FAQS: FaqItem[] = [
+  {
+    q: "What is the AI calling offer?",
+    a: `Every CP firm registered with us gets ${AI_CALLING.offer}. An AI voice agent places live phone calls on your firm's behalf, so your team can spend its time on the people who want to talk.`,
+  },
+  {
+    q: "Who can claim it?",
+    a: "Any channel partner firm or agency that registers with us. Fill in the form on this page with the AI calling box ticked and our team contacts you on WhatsApp within one working day.",
+  },
+  {
+    q: "Who does the agent call?",
+    a: "The people your firm asks it to call, using numbers your firm provides. Only give it contacts who have agreed to hear from your firm. Our listing pages still never ask buyers for their details.",
+  },
+  {
+    q: "How are credits counted?",
+    a: "Your partnerships manager confirms how credits are counted for your use before the agent places its first call, so you know what the free allowance covers.",
+  },
+  {
+    q: "What happens when the free allowance ends?",
+    a: "Calling stops when the credits run out or the month ends, whichever comes first. It continues only if you choose to, and we tell you the price before anything is charged.",
+  },
+  {
+    q: "Do listings stay free?",
+    a: "Yes. Listing pages, PDF brochures, story videos and analytics stay free and unlimited for every channel partner, with no credits. AI calling is a separate, optional add-on.",
+  },
+];

@@ -8,9 +8,9 @@ const POINTS = [
   { title: "Optional, and separate from listings", body: "Listings stay free with no credits. AI calling is an add-on our team sets up with you, and nothing is charged unless you choose to continue." },
 ];
 
-/** AI calling add-on offer for registered CP firms. Used on /partners and the city pages (pre-fills the city in the EOI). */
+/** AI calling add-on offer band. Used on the homepage, /partners and the city pages; links to the /ai-calling landing page. */
 export default function AiCalling({ city }: { city?: string }) {
-  const href = city ? `/partners?city=${city}#eoi` : "#eoi";
+  const href = city ? `/ai-calling?city=${city}` : "/ai-calling";
   return (
     <section id="ai-calling" className="mk-wrap scroll-mt-24 py-3 md:py-4" aria-labelledby="ai-calling-title">
       <div className="mk-panel reveal text-white" style={{ background: "var(--ink)" }}>
@@ -21,7 +21,7 @@ export default function AiCalling({ city }: { city?: string }) {
               Register your firm, get {AI_CALLING.freeCredits.toLocaleString("en-IN")} AI calling credits free.
             </h2>
             <Link href={href} className="btn mt-8 bg-white text-base text-ink md:text-lg">
-              <PhoneCall size={18} /> Claim the free credits
+              <PhoneCall size={18} /> See the AI calling offer
             </Link>
           </div>
           <ol className="flex flex-col gap-7">

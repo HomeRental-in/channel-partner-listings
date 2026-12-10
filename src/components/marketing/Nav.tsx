@@ -59,6 +59,9 @@ export default function Nav({ brand }: { brand: string }) {
             <Link href="/partners" className="mk-nav-link">
               For CP firms
             </Link>
+            <Link href="/ai-calling" className="mk-nav-link">
+              AI calling
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -94,6 +97,9 @@ export default function Nav({ brand }: { brand: string }) {
           ))}
           <Link href="/partners" className="mk-menu-link" onClick={() => setOpen(false)}>
             For CP firms <ArrowUpRight size={28} className="mk-muted" />
+          </Link>
+          <Link href="/ai-calling" className="mk-menu-link" onClick={() => setOpen(false)}>
+            AI calling <ArrowUpRight size={28} className="mk-muted" />
           </Link>
           <Link href="/sample" className="mk-menu-link" onClick={() => setOpen(false)}>
             Sample listing <ArrowUpRight size={28} className="mk-muted" />

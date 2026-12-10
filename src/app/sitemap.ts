@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const marketing: MetadataRoute.Sitemap = [
     { url: rootUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: rootUrl("/partners"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: rootUrl("/ai-calling"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: rootUrl("/channel-partners"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...CITIES.map((c) => ({ url: rootUrl(`/channel-partners/${c.slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
     { url: rootUrl("/answers"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },

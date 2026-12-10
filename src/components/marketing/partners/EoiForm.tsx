@@ -9,7 +9,7 @@ import { AI_CALLING, CURRENT_TOOLS, INVENTORY, MONTHLY_LINKS, TEAM_SIZES } from 
 type CityOption = { slug: string; name: string };
 const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
 
-export default function EoiForm({ cities, defaultCity }: { cities: CityOption[]; defaultCity?: string }) {
+export default function EoiForm({ cities, defaultCity, defaultAiCalling = false }: { cities: CityOption[]; defaultCity?: string; defaultAiCalling?: boolean }) {
   const [state, action, pending] = useActionState<EoiState, FormData>(submitEoi, { ok: false });
   const [city, setCity] = useState(defaultCity && cities.some((c) => c.slug === defaultCity) ? defaultCity : "");
   const err = state.fieldErrors ?? {};
@@ -113,7 +113,7 @@ export default function EoiForm({ cities, defaultCity }: { cities: CityOption[];
       </div>
 
       <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-card)] bg-[var(--soft)] p-4">
-        <input type="checkbox" name="aiCalling" className="mt-1 h-4 w-4 flex-none accent-[var(--ink)]" />
+        <input type="checkbox" name="aiCalling" defaultChecked={defaultAiCalling} className="mt-1 h-4 w-4 flex-none accent-[var(--ink)]" />
         <span className="text-sm">
           <span className="font-medium">Add the free AI calling credits</span>
           <span className="mk-muted block">

@@ -8,6 +8,7 @@ import Faq from "@/components/marketing/Faq";
 import Testimonials from "@/components/marketing/Testimonials";
 import FinalCta from "@/components/marketing/FinalCta";
 import PartnerBand from "@/components/marketing/partners/PartnerBand";
+import AiCalling from "@/components/marketing/partners/AiCalling";
 import { HOME_FAQS } from "@/components/marketing/faqs";
 import { JsonLd, faqLd, howToLd, organizationLd, softwareLd, websiteLd } from "@/lib/seo/jsonld";
 import { answerBySlug } from "@/lib/seo/answers";
@@ -25,6 +26,7 @@ export default function HomePage() {
     <>
       <JsonLd data={[organizationLd(), websiteLd(), softwareLd(), faqLd(HOME_FAQS), howToLd("How to create a property listing page from WhatsApp", answerBySlug("create-property-listing-from-whatsapp")?.steps ?? [])]} />
       <Hero />
+      <AiCalling />
       <WhoItsFor />
       <HowItWorks />
       <ThemeCards />
