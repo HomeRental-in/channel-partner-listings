@@ -2,10 +2,12 @@ import Link from "next/link";
 import { PhoneCall } from "lucide-react";
 import { AI_CALLING } from "@/lib/partners";
 
+const CREDITS = AI_CALLING.freeCredits.toLocaleString("en-IN");
+
 const POINTS = [
-  { title: "Live calls, made for you", body: "An AI voice agent places real phone calls on your firm's behalf, so your team spends its time on the buyers who pick up." },
-  { title: `${AI_CALLING.freeCredits.toLocaleString("en-IN")} credits or one month, free`, body: "Every registered CP firm gets the free allowance. It ends when the credits run out or the month does, whichever comes first." },
-  { title: "Optional, and separate from listings", body: "Listings stay free with no credits. AI calling is an add-on our team sets up with you, and nothing is charged unless you choose to continue." },
+  { title: "Free listings, made in a minute", body: "Send photos and details on WhatsApp. You get a branded page, a PDF brochure and a story video, unlimited and with no credits." },
+  { title: "The AI caller rings your leads", body: "An AI voice agent places live calls for your firm and talks about the listing. When a buyer says “send me the details”, it sends that page on WhatsApp there and then." },
+  { title: "Your agent is told straight away", body: `A WhatsApp alert says who asked and for which listing, so your team calls back warm buyers. Registered firms get ${CREDITS} calling credits or one month free.` },
 ];
 
 /** AI calling add-on offer band. Used on the homepage, /partners and the city pages; links to the /ai-calling landing page. */
@@ -16,12 +18,12 @@ export default function AiCalling({ city }: { city?: string }) {
       <div className="mk-panel reveal text-white" style={{ background: "var(--ink)" }}>
         <div className="mk-grid">
           <div>
-            <p className="eyebrow !text-white/60">New · AI calling for CP firms</p>
+            <p className="eyebrow !text-white/60">Free listings + AI calling · for CP firms</p>
             <h2 id="ai-calling-title" className="mk-h2 mt-5 max-w-sm">
-              Register your firm, get {AI_CALLING.freeCredits.toLocaleString("en-IN")} AI calling credits free.
+              The buyer says &ldquo;send me the details&rdquo;. The AI caller sends your listing.
             </h2>
             <Link href={href} className="btn mt-8 bg-white text-base text-ink md:text-lg">
-              <PhoneCall size={18} /> See the AI calling offer
+              <PhoneCall size={18} /> See how AI calling works
             </Link>
           </div>
           <ol className="flex flex-col gap-7">

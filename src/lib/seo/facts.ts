@@ -25,7 +25,7 @@ export const FACTS: string[] = [
   "Three page themes are included: Editorial, Midnight and Sunrise.",
   "A listing supports up to 20 photos (10 MB each), one video up to 100 MB and up to 5 PDF documents.",
   "Firms with 1,000+ listings or links a month in one city can join the Founding Partner programme, where the team onboards their agents and inventory for them.",
-  `Registered CP firms get an optional AI calling add-on with ${AI_CALLING.offer}; an AI voice agent places live calls for the firm, and the team sets it up on request.`,
+  `Registered CP firms get an optional AI calling add-on with ${AI_CALLING.offer}. ${AI_CALLING.pitch}. The team sets it up on request.`,
 ];
 
 export const WHO_FOR = [

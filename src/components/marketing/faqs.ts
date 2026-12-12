@@ -53,7 +53,7 @@ export const PARTNER_FAQS: FaqItem[] = [
   },
   {
     q: "What is the AI calling offer for CP firms?",
-    a: `Every CP firm registered with us gets ${AI_CALLING.offer}. An AI voice agent places live calls for your team. It is an optional add-on that our team sets up with you; listings stay free with no credits, and nothing is charged unless you choose to continue after the free credits.`,
+    a: `${AI_CALLING.pitch}. Every CP firm registered with us gets ${AI_CALLING.offer}. It is an optional add-on that our team sets up with you; listings stay free with no credits, and nothing is charged unless you choose to continue after the free credits.`,
   },
   {
     q: "How quickly can we go live?",
@@ -88,7 +88,15 @@ export function cityFaqs(city: { name: string; localities: string[] }): FaqItem[
 export const AI_CALLING_FAQS: FaqItem[] = [
   {
     q: "What is the AI calling offer?",
-    a: `Every CP firm registered with us gets ${AI_CALLING.offer}. An AI voice agent places live phone calls on your firm's behalf, so your team can spend its time on the people who want to talk.`,
+    a: `${AI_CALLING.pitch}. Every CP firm registered with us gets ${AI_CALLING.offer}.`,
+  },
+  {
+    q: "What happens when a buyer says “send me the details”?",
+    a: "The AI agent sends the listing page for that property to the buyer on WhatsApp during the call. The page carries your agent's name, photo and contact button, plus the brochure. At the same time your agent gets a WhatsApp alert saying which buyer asked and for which listing.",
+  },
+  {
+    q: "How do free listings and AI calling work together?",
+    a: "Listings are what the agent sends. Your team creates listing pages free from WhatsApp, the AI agent calls your leads about them, and any buyer who asks for details receives the page automatically. Listings stay free and unlimited whether or not you use AI calling.",
   },
   {
     q: "Who can claim it?",

@@ -26,7 +26,7 @@ export function buildLlmsTxt(full: boolean) {
     link("Home", "/", "product overview, how it works, features"),
     link("Sample listing", "/sample", "what a buyer sees"),
     link("Founding Partner programme", "/partners", "for CP firms with 1,000+ listings or links a month in one city"),
-    link("AI calling for CP firms", "/ai-calling", "optional add-on: an AI voice agent places live calls; free allowance for registered firms"),
+    link("AI calling for CP firms", "/ai-calling", "optional add-on: an AI voice agent calls a firm's leads, sends the listing on WhatsApp when a buyer asks for the details, and alerts the agent; free allowance for registered firms"),
     link("Channel partners by city", "/channel-partners"),
     link("Privacy", "/privacy"),
     "",

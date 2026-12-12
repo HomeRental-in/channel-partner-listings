@@ -17,7 +17,7 @@ import { rootUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Free listing pages for channel partners — from a WhatsApp message" },
   description:
-    "Send photos and a few lines on WhatsApp. Get a branded listing page on your own site, a PDF brochure and a story video in under a minute. Free, forever.",
+    "Send photos on WhatsApp, get a branded listing page, PDF brochure and story video. Free, forever. For CP firms, an AI caller rings your leads and sends the listing when a buyer says “send me the details”.",
   alternates: { canonical: rootUrl("/") },
 };
 

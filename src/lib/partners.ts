@@ -47,6 +47,8 @@ export type Tier = keyof typeof TIERS;
 export const AI_CALLING = {
   freeCredits: 1000,
   offer: "1,000 AI calling credits or one month free, whichever ends first",
+  /** The one-line value proposition; reused in metadata, FAQs, llms.txt and facts so they never drift. */
+  pitch: "An AI voice agent calls your leads about your listings. When a buyer says “send me the details”, it sends that listing to the buyer on WhatsApp automatically and tells your agent straight away",
 } as const;
 
 export const EOI_STATUSES = ["NEW", "CONTACTED", "ONBOARDING", "LIVE", "DECLINED"] as const;
