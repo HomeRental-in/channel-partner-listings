@@ -87,35 +87,27 @@ export function cityFaqs(city: { name: string; localities: string[] }): FaqItem[
 /** /ai-calling landing page. Keep to what is true today: an offer set up by our team, not a self-serve feature. */
 export const AI_CALLING_FAQS: FaqItem[] = [
   {
-    q: "What is the AI calling offer?",
-    a: `${AI_CALLING.pitch}. Every CP firm registered with us gets ${AI_CALLING.offer}.`,
+    q: "Who is it for?",
+    a: "Real estate firms, channel partner (CP) firms and brokerages that have more leads than their team can call.",
   },
   {
-    q: "What happens when a buyer says “send me the details”?",
-    a: "The AI agent sends the listing page for that property to the buyer on WhatsApp during the call. The page carries your agent's name, photo and contact button, plus the brochure. At the same time your agent gets a WhatsApp alert saying which buyer asked and for which listing.",
+    q: "What happens when a buyer asks for the details?",
+    a: "The AI caller sends that property's listing page to the buyer on WhatsApp, with your agent's name, photo and contact button. Your agent gets an alert saying who asked and for which listing.",
   },
   {
-    q: "How do free listings and AI calling work together?",
-    a: "Listings are what the agent sends. Your team creates listing pages free from WhatsApp, the AI agent calls your leads about them, and any buyer who asks for details receives the page automatically. Listings stay free and unlimited whether or not you use AI calling.",
+    q: "Which languages does it speak?",
+    a: "English, Hindi, Hinglish and Kannada.",
   },
   {
-    q: "Who can claim it?",
-    a: "Any channel partner firm or agency that registers with us. Fill in the five-field form on this page and our team contacts you on WhatsApp within one working day.",
+    q: "Will buyers know it is an AI?",
+    a: "If a buyer asks, it says so. It never claims to be a person.",
   },
   {
-    q: "Who does the agent call?",
-    a: "The people your firm asks it to call, using numbers your firm provides. Only give it contacts who have agreed to hear from your firm. Our listing pages still never ask buyers for their details.",
+    q: "Who does it call?",
+    a: "Only the numbers your firm gives it. Share contacts who have agreed to hear from your firm.",
   },
   {
-    q: "How are credits counted?",
-    a: "Your partnerships manager confirms how credits are counted for your use before the agent places its first call, so you know what the free allowance covers.",
-  },
-  {
-    q: "What happens when the free allowance ends?",
-    a: "Calling stops when the credits run out or the month ends, whichever comes first. It continues only if you choose to, and we tell you the price before anything is charged.",
-  },
-  {
-    q: "Do listings stay free?",
-    a: "Yes. Listing pages, PDF brochures, story videos and analytics stay free and unlimited for every channel partner, with no credits. AI calling is a separate, optional add-on.",
+    q: "What does it cost?",
+    a: `Registered firms get ${AI_CALLING.offer}. After that, calling stops unless you choose to continue, and we tell you the price first. Listings stay free and unlimited.`,
   },
 ];

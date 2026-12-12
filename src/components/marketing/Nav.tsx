@@ -50,7 +50,7 @@ export default function Nav({ brand }: { brand: string }) {
             <span className="text-xl font-medium tracking-tight">{brand}</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
             {LINKS.map((l) => (
               <a key={l.id} href={anchor(l.id)} className="mk-nav-link">
                 {l.label}
@@ -65,16 +65,16 @@ export default function Nav({ brand }: { brand: string }) {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <Link href="/sample" className="icon-btn mk-white hidden md:inline-flex" aria-label="See a sample listing" title="See a sample listing">
+            <Link href="/sample" className="icon-btn mk-white hidden xl:inline-flex" aria-label="See a sample listing" title="See a sample listing">
               <Eye size={18} />
             </Link>
-            <Link href="/login" className="mk-nav-link hidden md:inline-flex">
+            <Link href="/login" className="mk-nav-link hidden xl:inline-flex">
               Log in
             </Link>
-            <a href={whatsappStartUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-dark hidden md:inline-flex">
+            <a href={whatsappStartUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-dark hidden xl:inline-flex">
               Create a free listing <span aria-hidden>👋</span>
             </a>
-            <button type="button" className="icon-btn mk-white md:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button type="button" className="icon-btn mk-white xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
               <Menu size={20} />
             </button>
           </div>
@@ -82,7 +82,7 @@ export default function Nav({ brand }: { brand: string }) {
       </header>
 
       {/* Mobile full-screen menu */}
-      <div className="mk-menu md:hidden" data-open={open} aria-hidden={!open} inert={!open} data-lenis-prevent>
+      <div className="mk-menu xl:hidden" data-open={open} aria-hidden={!open} inert={!open} data-lenis-prevent>
         <div className="flex items-center justify-between">
           <span className="text-xl font-medium tracking-tight">{brand}</span>
           <button type="button" className="icon-btn mk-white" aria-label="Close menu" onClick={() => setOpen(false)}>

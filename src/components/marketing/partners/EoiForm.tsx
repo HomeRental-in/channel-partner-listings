@@ -102,7 +102,7 @@ export default function EoiForm({ cities, defaultCity, aiCalling = "optional" }:
       )}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p className="mk-muted text-sm">Listings are free for you and your whole team. We only use these details to contact you about onboarding.</p>
-        <button type="submit" className="btn btn-dark justify-center text-base md:text-lg" disabled={pending}>
+        <button type="submit" className="btn btn-dark flex-none justify-center whitespace-nowrap text-base md:text-lg" disabled={pending}>
           {pending ? "Sending…" : "Register interest"} <ArrowRight size={18} />
         </button>
       </div>

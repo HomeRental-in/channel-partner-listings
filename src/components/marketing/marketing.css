@@ -27,7 +27,7 @@ html.lenis body { height: auto; }
 .icon-btn.mk-white { background: #fff; }
 .mk-nav { position: sticky; top: 0; z-index: 50; transition: background .25s ease, box-shadow .25s ease; }
 .mk-nav[data-scrolled="true"] { background: rgba(229, 233, 235, .85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.mk-nav-link { position: relative; font-size: 1rem; font-weight: 500; padding: .5rem .85rem; border-radius: var(--radius-pill); transition: background .2s ease; }
+.mk-nav-link { position: relative; white-space: nowrap; font-size: 1rem; font-weight: 500; padding: .5rem .85rem; border-radius: var(--radius-pill); transition: background .2s ease; }
 .mk-nav-link:hover { background: rgba(255, 255, 255, .7); }
 .mk-menu { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; padding: 24px; transform: translateY(-100%); opacity: 0; transition: transform .45s cubic-bezier(.76, 0, .24, 1), opacity .3s ease; }
 .mk-menu[data-open="true"] { transform: translateY(0); opacity: 1; }
@@ -114,3 +114,19 @@ html.lenis body { height: auto; }
   .mk-menu, .mk-row-arrow, .mk-faq-plus, .mk-faq-a, .mk-nav { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Sample AI call (/ai-calling) */
+/* Never taller than the screen below the sticky menu, so the reply buttons stay in view on small phones. */
+.mk-call-phone { width: min(310px, 100%); max-height: max(520px, calc(100svh - 112px)); }
+.mk-answer { width: 72px; height: 72px; border-radius: 50%; background: #25d366; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; animation: mk-ring 1.8s ease-out infinite; }
+@keyframes mk-ring { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 100% { box-shadow: 0 0 0 26px rgba(37, 211, 102, 0); } }
+.mk-bubble { max-width: 86%; border-radius: 16px; padding: 9px 13px; font-size: .9rem; line-height: 1.35; animation: mk-pop .3s ease-out; }
+.mk-pop { animation: mk-pop .35s ease-out; }
+@keyframes mk-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mk-reply { min-height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); font-size: .95rem; font-weight: 500; cursor: pointer; transition: background .2s ease; }
+.mk-reply:hover { background: rgba(255, 255, 255, .12); }
+.mk-reply-main, .mk-reply-main:hover { background: #25d366; border-color: #25d366; color: #000; }
+.mk-wave { display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+.mk-wave i { width: 3px; height: 100%; border-radius: 3px; background: #25d366; animation: mk-wave .9s ease-in-out infinite alternate; }
+@keyframes mk-wave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .mk-answer, .mk-bubble, .mk-pop, .mk-wave i { animation: none; } }

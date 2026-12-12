@@ -9,6 +9,17 @@ export const WHATSAPP_DISPLAY = WHATSAPP_NUMBER.replace(/^\+91(\d{5})(\d{5})$/, 
 export function whatsappStartUrl(text = "Hi") {
   return `https://wa.me/${WHATSAPP_NUMBER.replace(/[^\d]/g, "")}?text=${encodeURIComponent(text)}`;
 }
+
+/**
+ * WhatsApp number the AI voice agent answers, for "Try it now" on /ai-calling. Read on the server at request time.
+ * Unset until a demo number is live: the page then plays the sample call. Set AI_DEMO_WHATSAPP_NUMBER=+91XXXXXXXXXX to switch.
+ */
+export function aiDemoCall(): { href: string; display: string } | undefined {
+  const digits = (process.env.AI_DEMO_WHATSAPP_NUMBER ?? "").replace(/[^\d]/g, "");
+  if (digits.length < 11) return undefined;
+  return { href: `https://wa.me/call/${digits}`, display: `+${digits}`.replace(/^\+91(\d{5})(\d{5})$/, "+91 $1 $2") };
+}
+
 const PROTOCOL = ROOT_DOMAIN.startsWith("localhost") || ROOT_DOMAIN.includes("lvh.me") ? "http" : "https";
 
 export function rootUrl(path = "/") {
